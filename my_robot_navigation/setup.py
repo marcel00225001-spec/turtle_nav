@@ -30,6 +30,11 @@ setup(
         'test': ['pytest'],
     },
     entry_points={
-        'console_scripts': [],
+        'console_scripts': [
+            'yolo_detector_node = my_robot_navigation.yolo_detector_node:main',
+            'yolo_pose_node = my_robot_navigation.yolo_pose_node:main',
+            'patrol_node = my_robot_navigation.patrol_node:main',
+        ],
     },
+
 )
