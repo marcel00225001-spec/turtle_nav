@@ -1,0 +1,41 @@
+material AprilTag_0
+{
+  technique
+  {
+    pass
+    {
+      texture_unit
+      {
+        texture apriltag_36h11_id0.png
+      }
+    }
+  }
+}
+
+material AprilTag_1
+{
+  technique
+  {
+    pass
+    {
+      texture_unit
+      {
+        texture apriltag_36h11_id1.png
+      }
+    }
+  }
+}
+
+material AprilTag_2
+{
+  technique
+  {
+    pass
+    {
+      texture_unit
+      {
+        texture apriltag_36h11_id2.png
+      }
+    }
+  }
+}
