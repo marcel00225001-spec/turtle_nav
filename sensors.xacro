@@ -3,6 +3,9 @@
 
     <xacro:property name="lidar_length" value="0.03"/>
     <xacro:property name="lidar_radius" value="0.05"/>
+    <xacro:property name="camera_length" value="0.02"/>
+    <xacro:property name="camera_width" value="0.05"/>
+    <xacro:property name="camera_height" value="0.05"/>
 
     <link name="lidar_link">
         <visual>
@@ -20,4 +23,52 @@
         </collision>
         <xacro:cylinder_inertia m="0.5" l="${lidar_length}" r="${lidar_radius}" xyz="0 0 0" rpy="0 0 0"/>
     </link>
+    
+    <link name="camera_link">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <box size="${camera_length} ${camera_width} ${camera_height}"/>
+            </geometry>
+            <material name="black"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <box size="${camera_length} ${camera_width} ${camera_height}"/>
+            </geometry>
+        </collision>
+        <xacro:box_inertia mass="0.5" length="${camera_length}" width="${camera_width}" height="${camera_height}" xyz="0 0 0" rpy="0 0 0"/>
+    </link>
+    
+
+                 <!-- ===================== IMU MPU6050 ===================== -->
+        <!-- A coller dans ton URDF/xacro, a l'interieur de <robot> -->
+        <!-- Adapte xyz a la position reelle du module sur le chassis (en metres,
+            par rapport a base_link). Axes alignes sur le robot : X avant, Y gauche, Z haut. -->
+
+        <link name="imu_link">
+            <visual>
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                <geometry>
+                    <box size="0.021 0.016 0.003"/>
+                </geometry>
+                <material name="blue">
+                </material>
+            </visual>
+            <collision>
+                <geometry>
+                    <box size="0.021 0.016 0.003"/>
+                </geometry>
+            </collision>
+            <inertial>
+                <mass value="0.003"/>
+                <inertia ixx="1e-7" ixy="0" ixz="0" iyy="1e-7" iyz="0" izz="1e-7"/>
+            </inertial>
+        </link>
+
+    
+  
 </robot>
+
+    

@@ -47,4 +47,64 @@
     </sensor>
   </gazebo>
 
+  <gazebo reference="camera_link">
+    <sensor name="camera" type="camera">
+      <pose>0 0 0 0 0 0</pose>
+      <topic>/camera/image_raw</topic>
+      <update_rate>30</update_rate>
+      <camera>
+        <horizontal_fov>1.3962634</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.1</near>
+          <far>100</far>
+        </clip>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>0.007</stddev>
+        </noise>
+      </camera>
+      <always_on>1</always_on>
+      <visualize>true</visualize>
+      <gz_frame_id>camera_link</gz_frame_id>
+    </sensor>
+  </gazebo>
+  <!-- À placer n'importe où à la racine de votre fichier xacro (hors des balises link/joint) -->
+        <gazebo>
+          <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu">
+          </plugin>
+        </gazebo>
+  <!-- Empêche le lumping du joint fixe -->
+        <gazebo reference="imu_joint">
+          <disableFixedJointLumping>true</disableFixedJointLumping>
+        </gazebo>
+
+        <!-- Définition du capteur sur le lien -->
+        <gazebo reference="imu_link">
+          <sensor name="imu_sensor" type="imu">
+              <always_on>true</always_on>
+              <update_rate>50</update_rate>
+              <visualize>false</visualize>
+              <topic>imu</topic>
+              <gz_frame_id>imu_link</gz_frame_id>
+              <imu>
+                <angular_velocity>
+                    <x><noise type="gaussian"><mean>0.0</mean><stddev>0.005</stddev></noise></x>
+                    <y><noise type="gaussian"><mean>0.0</mean><stddev>0.005</stddev></noise></y>
+                    <z><noise type="gaussian"><mean>0.0</mean><stddev>0.001</stddev></noise></z>
+                </angular_velocity>
+                <linear_acceleration>
+                    <x><noise type="gaussian"><mean>0.0</mean><stddev>0.01</stddev></noise></x>
+                    <y><noise type="gaussian"><mean>0.0</mean><stddev>0.01</stddev></noise></y>
+                    <z><noise type="gaussian"><mean>0.0</mean><stddev>0.01</stddev></noise></z>
+                </linear_acceleration>
+              </imu>
+          </sensor>
+        </gazebo>
+
 </robot>

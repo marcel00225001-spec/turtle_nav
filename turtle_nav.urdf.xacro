@@ -11,8 +11,21 @@
         <joint name="lidar_joint" type="fixed">
                 <parent link="base_link"/>
                 <child link="lidar_link"/>
-                <origin xyz="0 0 ${(lidar_length + base_height)/2 + 0.115}" rpy="0 0 0"/>
+                <origin xyz="0 0 0.260" rpy="0 0 0"/>
         </joint>
+        
+        <joint name="camera_frame" type="fixed">
+                <parent link="base_link"/>
+                <child link="camera_link"/>
+                <origin xyz="0.10 0 0.14" rpy="0 0 0"/>
+        </joint>
+
+        <joint name="imu_joint" type="fixed">
+            <parent link="base_link"/>
+            <child link="imu_link"/>
+            <origin xyz="0.09 0.04 0.01" rpy="0 0 0"/>
+        </joint>
+       
 
 
 
