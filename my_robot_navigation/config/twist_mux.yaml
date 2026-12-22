@@ -1,0 +1,22 @@
+twist_mux:
+  ros__parameters:
+    # Délai (en secondes) avant qu'une source inactive ne soit abandonnée
+    timeout_default: 0.5
+
+    # Définition des topics d'entrée (priorité plus élevée = prioritaire)
+    topics:
+      teleop:
+        topic: /cmd_vel_teleop
+        timeout: 0.5
+        priority: 100
+      navigation:
+        topic: /cmd_vel_nav
+        timeout: 0.5
+        priority: 50
+
+    # Verrous de sécurité / arrêt d'urgence (optionnel)
+    locks:
+      emergency_stop:
+        topic: /e_stop
+        timeout: 0.0
+        priority: 255
